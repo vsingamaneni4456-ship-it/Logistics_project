@@ -11,7 +11,7 @@ project_root = script_dir.parents[0] # climbs up 1 levels to project root
 
 load_dotenv(project_root / ".env")
 
-data_path = project_root / "data" / "raw" / "dynamic_supply_chain_logistics_dataset.csv"
+data_path = project_root /"data"/"raw"/"dynamic_supply_chain_logistics_dataset.csv"
 
 db_host = os.getenv("SQL_SERVER_HOST", "localhost")
 db_port = os.getenv("SQL_SERVER_PORT", "1433")
@@ -45,13 +45,14 @@ df_legacy['SYS_INGEST_FLAG'] = 'Y'
 print("Connecting to legacy MSSQL Database...")
 # Use the pyodbc driver. (Ensure you have ODBC Driver 17 or 18 for SQL Server installed on your OS)
 connection_string = (
-        f"DRIVER={{ODBC Driver 18 for SQL Server}};"
+        f"DRIVER={{ODBC Driver 17 for SQL Server}};"
         f"SERVER={db_host},{db_port};"
         f"DATABASE=master;"
         f"UID={db_user};"
         f"PWD={db_password};"
         f"Encrypt=no;"
         f"TrustServerCertificate=yes;"
+        
     )
 
 params = urllib.parse.quote_plus(connection_string)
